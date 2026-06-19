@@ -1,0 +1,124 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Ürün Yönetimi";
+}
+
+<style>
+    body {
+        background-color: transparent !important;
+    }
+
+    .product-card {
+        background: #1e293b !important;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.06);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        padding: 40px;
+        color: #e2e8f0;
+    }
+
+    .modal-content {
+        background: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 32px !important;
+        color: #f8fafc;
+    }
+
+    .form-control-modern {
+        background: #0f172a !important;
+        border: 2px solid #334155 !important;
+        color: #ffffff !important;
+        border-radius: 16px !important;
+    }
+
+        .form-control-modern:focus {
+            border-color: #6366f1 !important;
+            background: #0f172a !important;
+        }
+
+    /* Tablo Görünümü */
+    .table {
+        color: #e2e8f0 !important;
+    }
+
+        .table thead th {
+            color: #94a3b8 !important;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+    /* Stok Badge Tasarımı */
+    .stock-badge {
+        background: #334155 !important;
+        color: #e2e8f0 !important;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+</style>
+
+<input type="hidden" id="urlProductData" value="/Product/ProductList" />
+
+<div class="container-fluid px-4 my-5">
+    <div class="product-card">
+        <div class="row align-items-center mb-5 pb-4 border-bottom border-secondary">
+            <div class="col-lg-4 mb-3 mb-lg-0">
+                <h1 class="h2 fw-bolder text-white mb-1">Ürün Kataloğu</h1>
+                <p class="text-muted mb-0">Tüm ürünlerinizi buradan yönetin.</p>
+            </div>
+            <div class="col-lg-5 mb-3 mb-lg-0">
+                <input type="text" id="txtSearchProduct" class="form-control form-control-lg form-control-modern" placeholder="Ürün ara..." />
+            </div>
+            <div class="col-lg-3">
+                <button type="button" class="btn btn-primary btn-lg w-100" id="btnAddProduct" style="border-radius:14px;">
+                    <i class="fa fa-plus-circle me-2"></i>Yeni Ürün Ekle
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Ürün Bilgisi</th>
+                        <th>Kod</th>
+                        <th>Stok</th>
+                        <th>Fiyat</th>
+                        <th class="text-end">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody id="product_table_data"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="ProductModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content p-4">
+            <div class="modal-header border-0">
+                <h4 class="modal-title fw-bold" id="productHeading">Yeni Ürün Ekle</h4>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="ProductId" />
+                    <div class="row g-4">
+                        <div class="col-md-6"><label class="small text-muted">Ürün Adı</label><input type="text" class="form-control form-control-modern" id="ProductName" /></div>
+                        <div class="col-md-6"><label class="small text-muted">Ürün Kodu</label><input type="text" class="form-control form-control-modern" id="ProductCode" /></div>
+                        <div class="col-md-6"><label class="small text-muted">Stok Adedi</label><input type="number" class="form-control form-control-modern" id="StockQuantity" /></div>
+                        <div class="col-md-6"><label class="small text-muted">Birim Fiyat (₺)</label><input type="number" class="form-control form-control-modern" id="ProductPrice" /></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary px-4" onclick="HideProductModal()">Vazgeç</button>
+                <button type="button" class="btn btn-primary px-4" id="AddProduct" onclick="AddProduct()">Kaydet</button>
+                <button type="button" class="btn btn-warning px-4" id="btnUpdateProduct" style="display:none;">Güncelle</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/products.js"></script>
+}

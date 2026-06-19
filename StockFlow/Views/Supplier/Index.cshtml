@@ -1,0 +1,119 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Tedarikçi Yönetimi";
+}
+
+<style>
+    body {
+        background-color: transparent !important;
+    }
+
+    .supplier-card {
+        background: #1e293b !important;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.06);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        padding: 40px;
+        color: #e2e8f0;
+    }
+
+    .modal-content {
+        background: #1e293b !important;
+        border: 1px solid #334155 !important;
+        border-radius: 32px !important;
+        color: #f8fafc;
+    }
+
+    .form-control-modern {
+        background: #0f172a !important;
+        border: 2px solid #334155 !important;
+        color: #ffffff !important;
+        border-radius: 16px !important;
+    }
+
+        .form-control-modern:focus {
+            border-color: #6366f1 !important;
+            background: #0f172a !important;
+        }
+
+    .table {
+        color: #e2e8f0 !important;
+    }
+
+        .table thead th {
+            color: #94a3b8 !important;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+    .table-hover tbody tr:hover {
+        background: rgba(255,255,255,0.03);
+    }
+</style>
+
+<input type="hidden" id="urlSupplierData" value="/Supplier/SupplierList" />
+
+<div class="container-fluid px-4 my-5">
+    <div class="supplier-card">
+        <div class="row align-items-center mb-5 pb-4 border-bottom border-secondary">
+            <div class="col-lg-4 mb-3 mb-lg-0">
+                <h1 class="h3 fw-bold text-white mb-1">Tedarikçi Ağınız</h1>
+                <p class="text-muted small mb-0">Ürün sağlayan tüm firmaları buradan yönetin.</p>
+            </div>
+            <div class="col-lg-5 mb-3 mb-lg-0">
+                <input type="text" id="txtSearchSupplier" class="form-control form-control-lg form-control-modern" placeholder="Firma veya şehir ara..." />
+            </div>
+            <div class="col-lg-3">
+                <button type="button" class="btn btn-primary btn-lg w-100" id="btnAddSupplier" style="border-radius:14px;">
+                    <i class="fa fa-plus-circle me-2"></i>Yeni Tedarikçi
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Firma Adı</th>
+                        <th>Yetkili</th>
+                        <th>İletişim</th>
+                        <th>Şehir</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="supplier_table_data"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="SupplierModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content p-4">
+            <div class="modal-header border-0">
+                <h4 class="modal-title fw-bold" id="supplierHeading">Yeni Tedarikçi Ekle</h4>
+            </div>
+            <div class="modal-body">
+                <form id="supplierForm">
+                    <input type="hidden" id="SupplierId" />
+                    <div class="row g-4">
+                        <div class="col-md-6"><label class="small text-muted">Firma Adı</label><input type="text" class="form-control form-control-modern" id="CompanyName" /></div>
+                        <div class="col-md-6"><label class="small text-muted">Yetkili Kişi</label><input type="text" class="form-control form-control-modern" id="ContactName" /></div>
+                        <div class="col-md-6"><label class="small text-muted">Telefon</label><input type="tel" class="form-control form-control-modern" id="SupplierPhone" /></div>
+                        <div class="col-md-6"><label class="small text-muted">E-Posta</label><input type="email" class="form-control form-control-modern" id="SupplierEmail" /></div>
+                        <div class="col-md-12"><label class="small text-muted">Şehir</label><input type="text" class="form-control form-control-modern" id="SupplierCity" /></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary px-4" onclick="HideSupplierModal()">Vazgeç</button>
+                <button type="button" class="btn btn-success px-4" id="AddSupplier" onclick="AddSupplier()">Kaydet</button>
+                <button type="button" class="btn btn-warning px-4" id="btnUpdateSupplier" style="display:none;">Güncelle</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/suppliers.js"></script>
+}
