@@ -82,13 +82,9 @@ Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları t
 
 ### Kullanıcı Portalı
 
-<p align="center">
-<img width="1416" height="826" alt="image" src="https://github.com/user-attachments/assets/e169347e-0158-41a4-a349-ada228fb3fb3" />
-</p>
-<p align="center">
-<img width="1497" height="826" alt="image" src="https://github.com/user-attachments/assets/04b7756a-d102-4b22-9233-b971d13ab9de" />
-<img width="1483" height="797" alt="image" src="https://github.com/user-attachments/assets/5e58d36c-61d3-4fad-bbf1-af86c079fb9d" />
-</p>
+<p align="center"> <img src="https://github.com/user-attachments/assets/e169347e-0158-41a4-a349-ada228fb3fb3" width="900" alt="Kullanıcı Paneli Ana Sayfa" /> </p>
+
+<p align="center"> <img src="https://github.com/user-attachments/assets/04b7756a-d102-4b22-9233-b971d13ab9de" width="440" alt="Profil Sayfası" /> <img src="https://github.com/user-attachments/assets/5e58d36c-61d3-4fad-bbf1-af86c079fb9d" width="440" alt="Kod Kasası" /> </p>
 
 ---
 
