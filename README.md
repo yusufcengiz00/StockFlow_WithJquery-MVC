@@ -75,3 +75,50 @@ Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları t
     dotnet run
     ```
     Tarayıcınızda açılan yerel adrese (örn: `https://localhost:7193`) giderek sistemi kullanmaya başlayabilirsiniz.
+
+    ---
+
+## 📸 Uygulama Görselleri
+
+### Kullanıcı Portalı
+
+<p align="center">
+<img width="1416" height="826" alt="image" src="https://github.com/user-attachments/assets/e169347e-0158-41a4-a349-ada228fb3fb3" />
+</p>
+<p align="center">
+<img width="1497" height="826" alt="image" src="https://github.com/user-attachments/assets/04b7756a-d102-4b22-9233-b971d13ab9de" />
+<img width="1483" height="797" alt="image" src="https://github.com/user-attachments/assets/5e58d36c-61d3-4fad-bbf1-af86c079fb9d" />
+</p>
+
+---
+
+### Admin Panel Giriş Ekranı
+
+<p align="center">
+<img width="1513" height="827" alt="image" src="https://github.com/user-attachments/assets/cff7f018-860c-457b-8dea-c3d84961115b" />
+</p>
+
+---
+
+### Ürün Yönetim Ekranı
+
+<p align="center">
+<img width="1620" height="822" alt="image" src="https://github.com/user-attachments/assets/6d4614b3-143c-47e7-90ea-8e54590923ec" >
+</p>
+
+---
+
+### Tedarikçi Yönetim Ekranı
+
+<p align="center">
+<img width="1632" height="827" alt="image" src="https://github.com/user-attachments/assets/97d4602e-4ab4-4caa-aac5-697ab833dcb1" />
+</p>
+
+---
+
+### Stok Yönetim Ekranı
+
+<p align="center">
+<img width="1627" height="821" alt="image" src="https://github.com/user-attachments/assets/f84f7728-24ca-4d1e-ab0a-b692ed06be6f" />
+</p>
+
