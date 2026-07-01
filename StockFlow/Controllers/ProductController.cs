@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using StockFlow.Data;
 using StockFlow.Models;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace StockFlow.Controllers
             return View();
         }
 
-        // 1. LİSTELEME (GET - JSON)
+        // Listeleme
         [HttpGet]
         public JsonResult ProductList()
         {
@@ -27,7 +27,7 @@ namespace StockFlow.Controllers
             return new JsonResult(data);
         }
 
-        // 2. EKLEME (POST - JSON)
+        // Ekleme
         [HttpPost]
         public JsonResult AddProduct(Products product)
         {
@@ -49,7 +49,7 @@ namespace StockFlow.Controllers
             return new JsonResult("Validasyon hatası! Girdiğiniz verileri kontrol edin.");
         }
 
-        // 3. DÜZENLEME İÇİN VERİ GETİRME (GET - JSON)
+        // Düzenleme
         [HttpGet]
         public JsonResult Edit(int id)
         {
@@ -61,11 +61,10 @@ namespace StockFlow.Controllers
             return new JsonResult(data);
         }
 
-        // 4. VERİTABANINDA GÜNCELLEME (POST - JSON)
+        // Güncelleme
         [HttpPost]
         public JsonResult Update(Products product)
         {
-            // ID'ye sahip ürünün veritabanında var olduğunu doğrula
             var existingProduct = _context.Products.Any(m => m.Id == product.Id);
             if (!existingProduct)
             {
@@ -77,7 +76,7 @@ namespace StockFlow.Controllers
             return new JsonResult("Ürün başarıyla güncellendi.");
         }
 
-        // 5. SİLME (GET/POST - JSON)
+        // Silme
         [HttpGet]
         public JsonResult Delete(int id)
         {

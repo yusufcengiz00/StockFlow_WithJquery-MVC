@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Tedarikçi Yönetimi";
 }
@@ -9,45 +9,52 @@
     }
 
     .supplier-card {
-        background: #1e293b !important;
+        background: rgba(22, 30, 49, 0.65) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         border-radius: 24px;
-        border: 1px solid rgba(255,255,255,0.06);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
         padding: 40px;
         color: #e2e8f0;
     }
 
     .modal-content {
-        background: #1e293b !important;
-        border: 1px solid #334155 !important;
-        border-radius: 32px !important;
+        background: #111625 !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 24px !important;
         color: #f8fafc;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
     }
 
     .form-control-modern {
-        background: #0f172a !important;
-        border: 2px solid #334155 !important;
+        background: rgba(15, 23, 42, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
         color: #ffffff !important;
-        border-radius: 16px !important;
+        border-radius: 12px !important;
+        padding: 0.65rem 1rem !important;
     }
 
-        .form-control-modern:focus {
-            border-color: #6366f1 !important;
-            background: #0f172a !important;
-        }
+    .form-control-modern:focus {
+        border-color: #6366f1 !important;
+        background: rgba(15, 23, 42, 0.8) !important;
+        box-shadow: 0 0 0 .25rem rgba(99, 102, 241, 0.25) !important;
+    }
 
     .table {
-        color: #e2e8f0 !important;
+        color: #f1f5f9 !important;
     }
 
-        .table thead th {
-            color: #94a3b8 !important;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-        }
+    .table thead th {
+        color: #94a3b8 !important;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.08) !important;
+    }
 
     .table-hover tbody tr:hover {
-        background: rgba(255,255,255,0.03);
+        background: rgba(255, 255, 255, 0.02) !important;
     }
 </style>
 

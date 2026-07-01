@@ -1,4 +1,4 @@
-﻿$(document).ready(function () {
+$(document).ready(function () {
     ShowSupplierData();
 
     $('#txtSearchSupplier').on('keyup', function () {
@@ -21,7 +21,7 @@
     });
 });
 
-// 1. LİSTELEME (GET)
+// Listeleme
 function ShowSupplierData() {
     var url = $('#urlSupplierData').val();
     $.ajax({
@@ -32,18 +32,13 @@ function ShowSupplierData() {
             var object = '';
             $.each(result, function (index, item) {
                 object += '<tr>';
-                // Firma Adı
                 object += '<td class="py-3 text-white fw-bold"><i class="fa fa-building text-muted me-2"></i>' + item.companyName + '</td>';
-                // Yetkili
                 object += '<td class="py-3 text-secondary">' + item.contactName + '</td>';
-                // İletişim
                 object += '<td class="py-3 text-secondary font-monospace small">' +
                     '<div><i class="fa fa-phone me-1"></i>' + item.phone + '</div>' +
                     '<div><i class="fa fa-envelope me-1"></i>' + item.email + '</div>' +
                     '</td>';
-                // Şehir
                 object += '<td class="py-3"><span class="badge" style="background:#334155; color:#e2e8f0;">' + item.city + '</span></td>';
-                // İşlemler
                 object += '<td class="py-3 text-end">' +
                     '<button class="btn btn-link p-0 me-3" onclick="EditSupplier(' + item.id + ')" title="Düzenle"><i class="fa fa-edit" style="color: #f59e0b; font-size: 1.2rem;"></i></button>' +
                     '<button class="btn btn-link p-0" onclick="DeleteSupplier(' + item.id + ')" title="Sil"><i class="fa fa-trash" style="color: #ef4444; font-size: 1.2rem;"></i></button>' +
@@ -56,7 +51,7 @@ function ShowSupplierData() {
     });
 }
 
-// 2. EKLEME (POST)
+// Ekleme
 function AddSupplier() {
     var objData = {
         CompanyName: $('#CompanyName').val(),
@@ -80,7 +75,7 @@ function AddSupplier() {
     });
 }
 
-// 3. GÜNCELLEME İÇİN VERİ GETİRME (GET)
+// Düzenleme
 function EditSupplier(id) {
     $.ajax({
         url: '/Supplier/Edit?id=' + id,
@@ -101,7 +96,7 @@ function EditSupplier(id) {
     });
 }
 
-// 4. VERİTABANINDA GÜNCELLEME (POST)
+// Güncelleme
 function UpdateSupplier() {
     var objData = {
         Id: $('#SupplierId').val(),
@@ -126,7 +121,7 @@ function UpdateSupplier() {
     });
 }
 
-// 5. SİLME (GET)
+// Silme
 function DeleteSupplier(id) {
     if (confirm('Bu tedarikçiyi silmek istediğinize emin misiniz?')) {
         $.ajax({
@@ -140,6 +135,7 @@ function DeleteSupplier(id) {
     }
 }
 
+// Yardımcı Fonksiyonlar
 function ClearSupplierTextBox() {
     $('#SupplierId').val('');
     $('#CompanyName').val('');

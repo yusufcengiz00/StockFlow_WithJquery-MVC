@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using StockFlow.Data;
 using StockFlow.Models;
 using System;
@@ -20,7 +20,7 @@ namespace StockFlow.Controllers
             return View();
         }
 
-        // 1. LİSTELEME (GET - JSON) -> Tablolar ilişkisiz olduğu için => LINQ JOIN
+        // Listeleme
         [HttpGet]
         public JsonResult StockMovementList()
         {
@@ -30,7 +30,7 @@ namespace StockFlow.Controllers
                         {
                             id = movement.Id,
                             productId = movement.ProductId,
-                            productName = product.Name, // İlişki olmasa da Join sayesinde ismi alabildik
+                            productName = product.Name,
                             movementType = movement.MovementType,
                             quantity = movement.Quantity,
                             movementDate = movement.MovementDate.ToString("dd.MM.yyyy HH:mm"),
@@ -40,7 +40,7 @@ namespace StockFlow.Controllers
             return new JsonResult(data);
         }
 
-        // 2. EKLEME (POST - JSON) -> Manuel Id eşleştirmeli Stok Güncelleme
+        // Ekleme
         [HttpPost]
         public JsonResult AddStockMovement(StockMovements stockMovements)
         {
@@ -49,14 +49,12 @@ namespace StockFlow.Controllers
                 return new JsonResult("Validasyon hatası! Girdiğiniz verileri kontrol edin.");
             }
 
-            // İlişki olmasa da elle ProductId üzerinden ürünü sorguluyoruz
             var product = _context.Products.FirstOrDefault(p => p.Id == stockMovements.ProductId);
             if (product == null)
             {
                 return new JsonResult("Hareket yapılmak istenen ürün bulunamadı!");
             }
 
-            // Stok Güncelleme Algoritması
             if (stockMovements.MovementType == "Giriş")
             {
                 product.StockQuantity += stockMovements.Quantity;
@@ -70,7 +68,6 @@ namespace StockFlow.Controllers
                 product.StockQuantity -= stockMovements.Quantity;
             }
 
-            // Yeni hareketi oluştur
             var newStockMovement = new StockMovements()
             {
                 ProductId = stockMovements.ProductId,
@@ -81,13 +78,13 @@ namespace StockFlow.Controllers
             };
 
             _context.StockMovements.Add(newStockMovement);
-            _context.Products.Update(product); // Ürün tablosundaki stok alanını günceller
+            _context.Products.Update(product);
             _context.SaveChanges();
 
             return new JsonResult("Stok hareketi başarıyla kaydedildi ve ürün stoğu güncellendi.");
         }
 
-        // 3. DÜZENLEME İÇİN VERİ GETİRME (GET - JSON)
+        // Düzenleme
         [HttpGet]
         public JsonResult Edit(int id)
         {
@@ -99,7 +96,7 @@ namespace StockFlow.Controllers
             return new JsonResult(data);
         }
 
-        // 4. VERİTABANINDA GÜNCELLEME (POST - JSON)
+        // Güncelleme
         [HttpPost]
         public JsonResult Update(StockMovements stockMovements)
         {
@@ -114,7 +111,7 @@ namespace StockFlow.Controllers
             return new JsonResult("Stok hareketi başarıyla güncellendi.");
         }
 
-        // 5. SİLME (GET) -> Manuel Id eşleştirmeli Stok İadesi
+        // Silme
         [HttpGet]
         public JsonResult Delete(int id)
         {
@@ -124,7 +121,6 @@ namespace StockFlow.Controllers
                 return new JsonResult("Silinecek Stok hareketi bulunamadı.");
             }
 
-            // Silinen harekete göre ana tablodaki stoğu düzeltelim
             var product = _context.Products.FirstOrDefault(p => p.Id == data.ProductId);
             if (product != null)
             {

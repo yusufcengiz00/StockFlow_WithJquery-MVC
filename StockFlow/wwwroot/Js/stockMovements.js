@@ -1,4 +1,4 @@
-﻿$(document).ready(function () {
+$(document).ready(function () {
     ShowStockMovementData();
 
     $('#txtSearchMovement').on('keyup', function () {
@@ -21,7 +21,7 @@
     });
 });
 
-// 1. LİSTELEME (GET)
+// Listeleme
 function ShowStockMovementData() {
     var url = $('#urlMovementData').val();
     $.ajax({
@@ -31,7 +31,6 @@ function ShowStockMovementData() {
         success: function (result) {
             var object = '';
             $.each(result, function (index, item) {
-                // Giriş/Çıkış Badge'i için stil yönetimi
                 var isGiris = item.movementType === "Giriş";
                 var badgeStyle = isGiris ? 'background:#065f46; color:#a7f3d0;' : 'background:#991b1b; color:#fecaca;';
                 var icon = isGiris ? 'fa-arrow-down' : 'fa-arrow-up';
@@ -54,7 +53,7 @@ function ShowStockMovementData() {
     });
 }
 
-// 2. EKLEME (POST)
+// Ekleme
 function AddMovement() {
     var objData = {
         ProductId: $('#SelectProduct').val(),
@@ -79,7 +78,7 @@ function AddMovement() {
     });
 }
 
-// 3. GÜNCELLEME İÇİN VERİ GETİRME (GET)
+// Düzenleme
 function EditMovement(id) {
     $.ajax({
         url: '/StockMovement/Edit?id=' + id,
@@ -99,7 +98,7 @@ function EditMovement(id) {
     });
 }
 
-// 4. VERİTABANINDA GÜNCELLEME (POST)
+// Güncelleme
 function UpdateMovement() {
     var objData = {
         Id: $('#MovementId').val(),
@@ -123,7 +122,7 @@ function UpdateMovement() {
     });
 }
 
-// 5. SİLME (GET)
+// Silme
 function DeleteMovement(id) {
     if (confirm('Bu stok hareketini silmek istediğinize emin misiniz? (Stok durumu geri alınacaktır)')) {
         $.ajax({
@@ -137,6 +136,7 @@ function DeleteMovement(id) {
     }
 }
 
+// Yardımcı Fonksiyonlar
 function ClearMovementTextBox() {
     $('#MovementId').val('');
     $('#SelectProduct').val('');

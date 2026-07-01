@@ -1,33 +1,28 @@
-﻿$(document).ready(function () {
-    // Sayfa ilk yüklendiğinde ürün verilerini getirir
+$(document).ready(function () {
     ShowProductData();
 
     $('#txtSearchProduct').on('keyup', function () {
-        var value = $(this).val().toLowerCase(); // Yazılan metni küçük harfe çevirir
-
+        var value = $(this).val().toLowerCase();
         $('#product_table_data tr').filter(function () {
-            // Satır içindeki metinlerde aranan kelime var mı diye bakar
             $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
         });
     });
 
-    // Ürün Ekleme Modalını Açma Butonu Olayı
     $('#btnAddProduct').click(function () {
         ClearProductTextBox();
         $('#ProductModal').modal('show');
-        $('#prodIdLayout').hide(); // ID alanını gizle (Ekleme modunda gerek yok)
+        $('#prodIdLayout').hide();
         $('#AddProduct').css('display', 'block');
         $('#btnUpdateProduct').css('display', 'none');
         $('#productHeading').text('Yeni Ürün Ekle');
     });
 
-    // Güncelleme butonuna tıklandığında güncelleme fonksiyonunu tetikler
     $('#btnUpdateProduct').click(function () {
         UpdateProduct();
     });
 });
 
-// 1. LİSTELEME (GET)
+// Listeleme
 function ShowProductData() {
     var url = $('#urlProductData').val();
     $.ajax({
@@ -53,7 +48,7 @@ function ShowProductData() {
     });
 }
 
-// 2. EKLEME (POST)
+// Ekleme
 function AddProduct() {
     var objData = {
         Name: $('#ProductName').val(),
@@ -80,7 +75,7 @@ function AddProduct() {
     });
 }
 
-// 3. GÜNCELLEME İÇİN VERİ GETİRME (GET)
+// Düzenleme
 function EditProduct(id) {
     $.ajax({
         url: '/Product/Edit?id=' + id,
@@ -105,7 +100,7 @@ function EditProduct(id) {
     });
 }
 
-// 4. VERİTABANINDA GÜNCELLEME (POST)
+// Güncelleme
 function UpdateProduct() {
     var objData = {
         Id: $('#ProductId').val(),
@@ -133,7 +128,7 @@ function UpdateProduct() {
     });
 }
 
-// 5. SİLME (POST/GET)
+// Silme
 function DeleteProduct(id) {
     if (confirm('Bu ürünü silmek istediğinize emin misiniz?')) {
         $.ajax({
@@ -150,7 +145,7 @@ function DeleteProduct(id) {
     }
 }
 
-// YARDIMCI FONKSİYONLAR
+// Yardımcı Fonksiyonlar
 function ClearProductTextBox() {
     $('#ProductId').val('');
     $('#ProductName').val('');

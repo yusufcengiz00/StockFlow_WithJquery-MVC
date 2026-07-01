@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = null;
 }
 <!DOCTYPE html>
@@ -12,99 +12,160 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
     <style>
-            body {
-                font-family: 'Inter', sans-serif;
-                background-color: #f8fafc;
-            }
+        :root {
+            --bg-deep: #0b0f19;
+            --bg-card: rgba(22, 30, 49, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary-accent: #00ffb3;
+            --secondary-accent: #6366f1;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
 
-            .navbar {
-                box-shadow: 0 4px 20px rgba(0,0,0,0.02);
-                background-color: #1e2530 !important;
-                border-bottom: 2px solid #00ffb3;
-            }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+        }
 
-            .navbar-brand-icon i {
-                color: #00ffb3 !important;
-                text-shadow: 0 0 8px rgba(0, 255, 179, 0.3);
-            }
+        .text-muted, .text-secondary {
+            color: var(--text-muted) !important;
+        }
 
-            .nav-link {
-                color: rgba(255,255,255,0.7) !important;
-                transition: color 0.2s;
-            }
+        .navbar {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+            background-color: #131926 !important;
+            border-bottom: 2px solid var(--primary-accent);
+        }
 
-                .nav-link:hover, .nav-link.active {
-                    color: #ffffff !important;
-                }
+        .navbar-brand-icon i {
+            color: var(--primary-accent) !important;
+            text-shadow: 0 0 10px rgba(0, 255, 179, 0.4);
+        }
 
-            .hero-section {
-                background: linear-gradient(135deg, #1e2530 0%, #11151c 100%);
-                padding: 110px 0;
-                color: white;
-                position: relative;
-            }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.7) !important;
+            transition: color 0.2s;
+        }
 
-                .hero-section::after {
-                    content: '';
-                    position: absolute;
-                    bottom: 0;
-                    left: 0;
-                    right: 0;
-                    height: 4px;
-                    background: linear-gradient(90deg, transparent, #00ffb3, transparent);
-                }
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff !important;
+        }
 
-                .hero-section h1 {
-                    font-size: 3rem;
-                    font-weight: 700;
-                    margin-bottom: 15px;
-                }
+        .hero-section {
+            background: linear-gradient(135deg, #131926 0%, #090d16 100%);
+            padding: 110px 0;
+            color: white;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-                    .hero-section h1 span {
-                        color: #00ffb3;
-                    }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary-accent), transparent);
+        }
 
-            .product-card-container {
-                background: white;
-                border-radius: 16px;
-                padding: 40px;
-                box-shadow: 0 10px 40px rgba(30, 37, 48, 0.04);
-                margin-top: -45px;
-                position: relative;
-                z-index: 10;
-                border: 1px solid #edf2f7;
-            }
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
 
-            .table-custom th {
-                background-color: #f8fafc;
-                color: #475569;
-                font-weight: 700;
-                text-transform: uppercase;
-                font-size: 0.8rem;
-                border-bottom: 2px solid #edf2f7;
-                letter-spacing: 0.5px;
-            }
+        .hero-section h1 span {
+            color: var(--primary-accent);
+            text-shadow: 0 0 15px rgba(0, 255, 179, 0.3);
+        }
 
-            .badge-stock {
-                padding: 8px 14px;
-                border-radius: 8px;
-                font-weight: 600;
-                font-size: 0.8rem;
-            }
+        .product-card-container {
+            background: var(--bg-card) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            margin-top: -45px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid var(--border-color);
+        }
 
-            .btn-mint {
-                background-color: #00ffb3;
-                color: #11151c;
-                font-weight: 600;
-                transition: all 0.3s ease;
-            }
+        .table-custom {
+            --bs-table-bg: transparent !important;
+            --bs-table-color: var(--text-main) !important;
+            --bs-table-hover-color: #ffffff !important;
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.02) !important;
+        }
 
-                .btn-mint:hover {
-                    background-color: #00cc8e;
-                    color: #11151c;
-                    transform: translateY(-2px);
-                    box-shadow: 0 4px 15px rgba(0, 255, 179, 0.3);
-                }
+        .table-custom th {
+            background-color: rgba(0, 0, 0, 0.2) !important;
+            color: var(--text-muted) !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            border-bottom: 2px solid var(--border-color) !important;
+            letter-spacing: 0.5px;
+        }
+
+        .table-custom td {
+            color: var(--text-main) !important;
+        }
+
+        .badge-stock {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .btn-mint {
+            background-color: var(--primary-accent);
+            color: #11151c;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+        }
+
+        .btn-mint:hover {
+            background-color: #00cc8e;
+            color: #11151c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 255, 179, 0.35);
+        }
+
+        .search-container-modern {
+            background-color: rgba(15, 23, 42, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-container-modern .input-group-text {
+            background: transparent !important;
+            border: none !important;
+            color: var(--text-muted) !important;
+        }
+
+        .search-container-modern .form-control {
+            background: transparent !important;
+            border: none !important;
+            color: #ffffff !important;
+            padding: 0.75rem 1rem !important;
+        }
+
+        .search-container-modern .form-control:focus {
+            box-shadow: none !important;
+        }
+
+        .search-container-modern .form-control::placeholder {
+            color: #4b5563 !important;
+        }
     </style>
 </head>
 <body>
@@ -146,13 +207,13 @@
 
             <div class="row align-items-center mb-4 g-3">
                 <div class="col-md-5">
-                    <h4 class="fw-bold m-0 text-dark">Mevcut Ürün Listesi</h4>
+                    <h4 class="fw-bold m-0 text-white">Mevcut Ürün Listesi</h4>
                     <small class="text-muted" id="totalRecords">Katalog taranmaya hazır.</small>
                 </div>
                 <div class="col-md-7">
-                    <div class="input-group input-group-lg shadow-sm rounded-3 overflow-hidden border">
-                        <span class="input-group-text bg-white border-0 text-muted px-3"><i class="fa-solid fa-magnifying-glass"></i></span>
-                        <input type="text" id="publicSearchProduct" class="form-control bg-white border-0 text-dark fs-6" placeholder="Ürün adı veya barkod ile hızlı aratın..." style="box-shadow: none;">
+                    <div class="search-container-modern">
+                        <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="publicSearchProduct" class="form-control text-white" placeholder="Ürün adı veya barkod ile hızlı aratın...">
                     </div>
                 </div>
             </div>
@@ -168,7 +229,7 @@
                             <th scope="col" class="py-3" style="width: 20%;">Durum</th>
                         </tr>
                     </thead>
-                    <tbody id="public_product_table" class="text-dark fw-medium">
+                    <tbody id="public_product_table" class="fw-medium">
                     </tbody>
                 </table>
             </div>

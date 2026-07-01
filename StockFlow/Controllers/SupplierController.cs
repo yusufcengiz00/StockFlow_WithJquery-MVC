@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using StockFlow.Data;
 using StockFlow.Models;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace StockFlow.Controllers
             return View();
         }
 
-        // 1. LİSTELEME (GET - JSON)
+        // Listeleme
         [HttpGet]
         public JsonResult SupplierList()
         {
@@ -27,7 +27,7 @@ namespace StockFlow.Controllers
             return new JsonResult(data);
         }
 
-        // 2. EKLEME (POST - JSON)
+        // Ekleme
         [HttpPost]
         public JsonResult AddSupplier(Suppliers suppliers)
         {
@@ -50,7 +50,7 @@ namespace StockFlow.Controllers
             return new JsonResult("Validasyon hatası! Girdiğiniz verileri kontrol edin.");
         }
 
-        // 3. DÜZENLEME İÇİN VERİ GETİRME (GET - JSON)
+        // Düzenleme
         [HttpGet]
         public JsonResult Edit(int id)
         {
@@ -62,11 +62,10 @@ namespace StockFlow.Controllers
             return new JsonResult(data);
         }
 
-        // 4. VERİTABANINDA GÜNCELLEME (POST - JSON)
+        // Güncelleme
         [HttpPost]
         public JsonResult Update(Suppliers suppliers)
         {
-            // ID'ye sahip tedarikçinin veritabanında var olduğunu doğrula
             var existingSupplier = _context.Suppliers.Any(m => m.Id == suppliers.Id);
             if (!existingSupplier)
             {
@@ -78,7 +77,7 @@ namespace StockFlow.Controllers
             return new JsonResult("Tedarikçi başarıyla güncellendi.");
         }
 
-        // 5. SİLME (GET/POST - JSON)
+        // Silme
         [HttpGet]
         public JsonResult Delete(int id)
         {

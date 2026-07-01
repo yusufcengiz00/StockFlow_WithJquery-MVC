@@ -361,3 +361,28 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# OS files
+.DS_Store
+Thumbs.db
+db.lock
+
+# IDE - VS Code & JetBrains Rider
+.vscode/
+.idea/
+*.sln.iml
+.fleet/
+
+# Environmental variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Node/Web artifacts
+node_modules/
+dist/
+build/
+.npm/
+.yarn/
